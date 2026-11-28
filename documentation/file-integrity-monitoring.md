@@ -62,3 +62,54 @@ Relevant configuration:
 Note: This is a sanitized configuration example. Replace the username placeholder with the appropriate Windows account when configuring the endpoint.
 
 After modifying the configuration, the Wazuh agent is restarted to apply the changes.
+
+## 6. Testing and Validation
+
+FIM functionality is tested using controlled file operations inside the monitored Downloads directory.
+
+| Test | Action | Expected Detection |
+|---|---|---|
+| File creation | Create a new `.txt` file | File added |
+| File modification | Edit an existing `.txt` file | File modified |
+| File deletion | Delete an existing `.txt` file | File deleted |
+
+The generated events are verified through the Wazuh File Integrity Monitoring dashboard.
+
+## 7. Security Significance
+
+FIM helps security analysts identify unexpected changes to files that may indicate:
+
+- Unauthorized file modifications
+- Suspicious file creation
+- Potential malware activity
+- Changes to sensitive startup locations
+- Possible persistence-related activity
+
+FIM alerts provide visibility into file changes but do not independently establish that an activity is malicious.
+
+## 8. Evidence
+
+Screenshots demonstrating the implementation are stored in:
+
+`screenshots/fim/`
+
+Evidence includes:
+- Wazuh agent status
+- FIM configuration
+- File creation detection
+- File modification detection
+- File deletion detection
+
+## 9. Future Improvements
+
+- Monitor additional sensitive Windows directories.
+- Enable Windows Sysmon integration.
+- Develop custom Wazuh detection rules.
+- Correlate FIM events with endpoint security events.
+- Investigate suspicious file changes through incident response workflows.
+
+## 10. References
+
+- [Wazuh File Integrity Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
+- [Wazuh FIM Configuration](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/basic-settings.html)
+- [Wazuh FIM How It Works](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/how-it-works.html)
