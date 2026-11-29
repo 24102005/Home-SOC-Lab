@@ -70,3 +70,25 @@ home-soc-lab-wazuh/
 ## Disclaimer
 
 This project is developed in an isolated virtual lab for educational and cybersecurity learning purposes. Any attack simulations will be performed only on authorized lab systems.
+
+
+## File Integrity Monitoring (FIM)
+
+Implemented real-time File Integrity Monitoring using Wazuh to detect file creation, modification, and deletion events on a Windows endpoint.
+
+**Features:**
+- Real-time monitoring of Windows Downloads and Startup directories.
+- Detection of file creation, modification, and deletion.
+- Centralized event collection through the Wazuh Manager.
+- Security event visualization through the Wazuh dashboard.
+
+**Implementation evidence:**
+
+See the [FIM documentation](documentation/file-integrity-monitoring.md) for configuration, testing procedures, and screenshots.
+
+![FIM File Added](screenshots/fim/file-added.png)
+
+![FIM File Modified](screenshots/fim/file-modified.png)
+
+![FIM File Deleted](screenshots/fim/file-deleted.png)
+
